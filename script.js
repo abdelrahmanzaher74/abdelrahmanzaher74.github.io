@@ -1,155 +1,53 @@
-// ==============================
-// Sticky Header
-// ==============================
-
-window.addEventListener("scroll", () => {
-
-    const header = document.querySelector("header");
-
-    header.classList.toggle("sticky", window.scrollY > 50);
-
+// Mobile menu
+const menu = document.querySelector(".menu");
+const nav = document.querySelector("#nav");
+const setMenu = open => {
+  nav.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+  menu.textContent = open ? "Close" : "Menu";
+};
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", e => e.target.closest("a") && setMenu(false));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
 });
 
-// ==============================
-// Active Navigation
-// ==============================
+// NAJDA journey: the ambulance moves from step to step
+const journey = document.querySelector(".journey");
+const steps = [...journey.querySelectorAll("li")];
+const van = journey.querySelector(".van");
+const fill = journey.querySelector(".track i");
+const narrow = matchMedia("(max-width: 860px)");
+let step = 0, timer = null, chosen = false;
 
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 180;
-
-        if (window.scrollY >= sectionTop) {
-
-            current = section.getAttribute("id");
-
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-// ==============================
-// Scroll Animation
-// ==============================
-
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-},{
-
-    threshold:0.15
-
-});
-
-sections.forEach(section=>{
-
-    section.classList.add("hidden");
-
-    observer.observe(section);
-
-});
-
-// ==============================
-// Smooth Scroll
-// ==============================
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-
-    anchor.addEventListener("click",function(e){
-
-        e.preventDefault();
-
-        document.querySelector(this.getAttribute("href"))
-        .scrollIntoView({
-
-            behavior:"smooth"
-
-        });
-
-    });
-
-});
-
-// ==============================
-// Footer Year
-// ==============================
-
-const footer = document.querySelector("footer p");
-
-if(footer){
-
-footer.innerHTML=
-
-`© ${new Date().getFullYear()} Abdelrahman Zaher | Software Developer`;
-
+function show(i) {
+  step = i;
+  const box = journey.getBoundingClientRect();
+  const li = steps[i].getBoundingClientRect();
+  const track = fill.parentElement.getBoundingClientRect();
+  steps.forEach((s, k) => { s.classList.toggle("on", k <= i); s.classList.toggle("now", k === i); });
+  if (narrow.matches) {
+    van.style.transform = `translate(${li.left - box.left}px, ${li.top - box.top - 16}px)`;
+    fill.style.transform = `scaleY(${Math.min(1, Math.max(0, (li.top + 14 - track.top) / track.height))})`;
+  } else {
+    van.style.transform = `translate(${li.left - box.left - 8}px, 44px)`;
+    fill.style.transform = `scaleX(${(li.left - track.left) / track.width})`;
+  }
 }
+const stop = () => { clearInterval(timer); timer = null; };
+const play = () => { if (!timer && !chosen) timer = setInterval(() => show((step + 1) % steps.length), 3200); };
+steps.forEach((s, i) => s.querySelector("button").addEventListener("click", () => { chosen = true; stop(); show(i); }));
+new IntersectionObserver(([e]) => e.isIntersecting ? play() : stop(), { threshold: 0.2 }).observe(journey);
+new ResizeObserver(() => show(step)).observe(journey);
 
-// ==============================
-// Hover Animation
-// ==============================
-
-document.querySelectorAll(".card,.project,.item").forEach(card=>{
-
-card.addEventListener("mouseenter",()=>{
-
-card.style.transition=".35s";
-
-});
-
-});
-
-// ==============================
-// Image Hover Effect
-// ==============================
-
-document.querySelectorAll(".project img").forEach(img=>{
-
-img.addEventListener("mouseenter",()=>{
-
-img.style.transform="scale(1.05)";
-
-img.style.transition=".4s";
-
-});
-
-img.addEventListener("mouseleave",()=>{
-
-img.style.transform="scale(1)";
-
-});
-
-});
-
-// ==============================
-// Console Message
-// ==============================
-
-console.log("Portfolio Loaded Successfully 🚀");
+// Certificates open in a viewer; without JavaScript they open as plain images
+const viewer = document.querySelector(".viewer");
+document.querySelectorAll(".certs a").forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const image = viewer.querySelector("img");
+  image.src = a.href;
+  image.alt = a.querySelector("img").alt;
+  viewer.showModal();
+}));
+viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest("button")) viewer.close(); });
