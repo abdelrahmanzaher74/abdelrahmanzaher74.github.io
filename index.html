@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -121,19 +121,52 @@
 </section>
 
 <section class="networking" id="networking">
-  <div>
-    <h2>Networking</h2>
-    <p class="big">I'm working through the CCNA with Cisco Networking Academy, and I'm interested in data center administration.</p>
+  <div class="net-top">
+    <div>
+      <h2>Networking</h2>
+      <p class="big">I'm working through the CCNA with Cisco Networking Academy, and I'm interested in data center administration.</p>
+    </div>
+    <svg viewBox="0 0 560 300" role="img" aria-label="A router connected to two switches and a server rack">
+      <g stroke="#3B5F67" stroke-width="4"><path d="M60 150L200 70M60 150L200 230M200 70H350M200 230H350M200 70L350 230"/></g>
+      <circle class="w w1" r="7" fill="#5CD6C8"/><circle class="w w2" r="7" fill="#FF6B4A"/><circle class="w w3" r="7" fill="#5CD6C8"/><circle class="w w4" r="7" fill="#FF6B4A"/><circle class="w w5" r="7" fill="#FFC857"/>
+      <circle cx="60" cy="150" r="42" fill="#FF6B4A"/><path d="M38 150H82M60 128V172M46 142l-8 8 8 8M74 142l8 8-8 8M52 136l8-8 8 8M52 164l8 8 8-8" fill="none" stroke="#0E1A1F" stroke-width="4"/>
+      <g fill="#5CD6C8"><rect x="152" y="46" width="96" height="48" rx="10"/><rect x="152" y="206" width="96" height="48" rx="10"/></g><path d="M166 70H234M166 230H234" stroke="#0E1A1F" stroke-width="13" stroke-dasharray="11 8"/>
+      <rect x="350" y="16" width="200" height="268" rx="16" fill="#16282F" stroke="#3B5F67" stroke-width="3"/>
+      <g fill="#24404A"><rect x="366" y="32" width="168" height="32" rx="6"/><rect x="366" y="73" width="168" height="32" rx="6"/><rect x="366" y="114" width="168" height="32" rx="6"/><rect x="366" y="155" width="168" height="32" rx="6"/><rect x="366" y="196" width="168" height="32" rx="6"/><rect x="366" y="237" width="168" height="32" rx="6"/></g>
+      <g class="leds" fill="#5CD6C8"><circle cx="500" cy="48" r="4.5"/><circle cx="516" cy="48" r="4.5"/><circle cx="500" cy="89" r="4.5"/><circle cx="516" cy="89" r="4.5"/><circle cx="500" cy="130" r="4.5"/><circle cx="516" cy="130" r="4.5"/><circle cx="500" cy="171" r="4.5"/><circle cx="516" cy="171" r="4.5"/><circle cx="500" cy="212" r="4.5"/><circle cx="516" cy="212" r="4.5"/><circle cx="500" cy="253" r="4.5"/><circle cx="516" cy="253" r="4.5"/></g>
+    </svg>
   </div>
-  <svg viewBox="0 0 560 300" role="img" aria-label="A router connected to two switches and a server rack">
-    <g stroke="#3B5F67" stroke-width="4"><path d="M60 150L200 70M60 150L200 230M200 70H350M200 230H350M200 70L350 230"/></g>
-    <circle class="w w1" r="7" fill="#5CD6C8"/><circle class="w w2" r="7" fill="#FF6B4A"/><circle class="w w3" r="7" fill="#5CD6C8"/><circle class="w w4" r="7" fill="#FF6B4A"/><circle class="w w5" r="7" fill="#FFC857"/>
-    <circle cx="60" cy="150" r="42" fill="#FF6B4A"/><path d="M38 150H82M60 128V172M46 142l-8 8 8 8M74 142l8 8-8 8M52 136l8-8 8 8M52 164l8 8 8-8" fill="none" stroke="#0E1A1F" stroke-width="4"/>
-    <g fill="#5CD6C8"><rect x="152" y="46" width="96" height="48" rx="10"/><rect x="152" y="206" width="96" height="48" rx="10"/></g><path d="M166 70H234M166 230H234" stroke="#0E1A1F" stroke-width="13" stroke-dasharray="11 8"/>
-    <rect x="350" y="16" width="200" height="268" rx="16" fill="#16282F" stroke="#3B5F67" stroke-width="3"/>
-    <g fill="#24404A"><rect x="366" y="32" width="168" height="32" rx="6"/><rect x="366" y="73" width="168" height="32" rx="6"/><rect x="366" y="114" width="168" height="32" rx="6"/><rect x="366" y="155" width="168" height="32" rx="6"/><rect x="366" y="196" width="168" height="32" rx="6"/><rect x="366" y="237" width="168" height="32" rx="6"/></g>
-    <g class="leds" fill="#5CD6C8"><circle cx="500" cy="48" r="4.5"/><circle cx="516" cy="48" r="4.5"/><circle cx="500" cy="89" r="4.5"/><circle cx="516" cy="89" r="4.5"/><circle cx="500" cy="130" r="4.5"/><circle cx="516" cy="130" r="4.5"/><circle cx="500" cy="171" r="4.5"/><circle cx="516" cy="171" r="4.5"/><circle cx="500" cy="212" r="4.5"/><circle cx="516" cy="212" r="4.5"/><circle cx="500" cy="253" r="4.5"/><circle cx="516" cy="253" r="4.5"/></g>
-  </svg>
+  <p class="big">Three labs that run in GNS3 on real Cisco IOS, each with its configs and test results, and a Python tool that checks router configs.</p>
+  <div class="labs">
+    <article>
+      <div class="shot"><img src="images/lab-office.svg" width="560" height="350" loading="lazy" alt="One switch with separate networks for staff, guests and a server. Guests are stopped at the router."></div>
+      <h3>Office Network Lab</h3>
+      <p>Staff, guests and servers share one switch but have separate networks. Guests can use the Internet, but nothing inside the office.</p>
+      <p class="tech">VLANs, DHCP, NAT, ACLs</p>
+      <a class="more" href="https://github.com/abdelrahmanzaher74/office-network-lab">Office Network Lab on GitHub</a>
+    </article>
+    <article>
+      <div class="shot"><img src="images/lab-ospf.svg" width="560" height="350" loading="lazy" alt="A headquarters and two branches. The main link fails and traffic moves to the backup link."></div>
+      <h3>Branch OSPF Lab</h3>
+      <p>A headquarters and two branches that find their routes with OSPF. When a main link fails, traffic moves to the backup by itself.</p>
+      <p class="tech">OSPF, GNS3, Cisco IOS</p>
+      <a class="more" href="https://github.com/abdelrahmanzaher74/branch-ospf-lab">Branch OSPF Lab on GitHub</a>
+    </article>
+    <article>
+      <div class="shot"><img src="images/lab-vpn.svg" width="560" height="350" loading="lazy" alt="Two offices joined by an encrypted tunnel. A capture on the Internet shows only ESP packets."></div>
+      <h3>Site-to-Site VPN Lab</h3>
+      <p>Two offices joined by an encrypted IPsec tunnel. Wireshark captures show the same traffic with and without encryption.</p>
+      <p class="tech">IPsec, IKEv1, Wireshark</p>
+      <a class="more" href="https://github.com/abdelrahmanzaher74/site-to-site-vpn-lab">Site-to-Site VPN Lab on GitHub</a>
+    </article>
+    <article>
+      <div class="shot"><img src="images/lab-audit.svg" width="560" height="350" loading="lazy" alt="A scan finds weak lines in a router config, then each one is fixed."></div>
+      <h3>Router Config Audit</h3>
+      <p>A tool that backs up Cisco routers over SSH, finds common security mistakes and says how to fix them.</p>
+      <p class="tech">Python, SSH, netmiko</p>
+      <a class="more" href="https://github.com/abdelrahmanzaher74/router-config-audit">Router Config Audit on GitHub</a>
+    </article>
+  </div>
 </section>
 
 <section class="skills" id="skills">
