@@ -51,3 +51,16 @@ document.querySelectorAll(".certs a").forEach(a => a.addEventListener("click", e
   viewer.showModal();
 }));
 viewer.addEventListener("click", e => { if (e.target === viewer || e.target.closest("button")) viewer.close(); });
+
+// The Beitna video plays here; without JavaScript the link opens its own page
+const player = document.querySelector(".player");
+const film = player.querySelector("video");
+document.querySelector("[data-video]").addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (!film.src) { film.poster = "beitna/poster.jpg"; film.src = e.currentTarget.dataset.video; }
+  player.showModal();
+  film.play().catch(() => {});
+});
+player.addEventListener("close", () => film.pause());
+player.addEventListener("click", e => { if (e.target === player || e.target.closest("button")) player.close(); });
