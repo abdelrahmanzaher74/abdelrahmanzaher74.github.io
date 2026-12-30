@@ -82,7 +82,7 @@ h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:780;letter-spacing:-.03em;line
 .shot{border-radius:22px;overflow:hidden;background:var(--panel)}
 .pair .shot{position:relative;aspect-ratio:5/4}
 .pair .shot img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
-.shop{background:linear-gradient(90deg,#24061f,#0d0a20)}.stream{background:linear-gradient(90deg,#2b2b2b 30%,#4d4d4d 70%)}
+.karbona{background:#4b2a9f}.laffa{background:#c9d1e8}.shop{background:linear-gradient(90deg,#24061f,#0d0a20)}.stream{background:linear-gradient(90deg,#2b2b2b 30%,#4d4d4d 70%)}
 .projects h3,.labs h3{margin:22px 0 8px;font-size:1.7rem}
 .tech{font-weight:600;margin:10px 0 14px}
 .more{font-weight:650;text-decoration-thickness:2px;text-decoration-color:var(--coral)}
@@ -92,9 +92,6 @@ h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:780;letter-spacing:-.03em;line
 .wide.first{margin-top:44px}
 .wide .actions{margin:20px 0 22px}
 .first+.pair{margin-top:clamp(48px,6vw,80px)}
-.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
-.small li{border-top:1.5px solid #CFC6B5;padding:20px 0 26px}
-.small h3{font-size:1.25rem;margin:0 0 4px}
 
 .networking{padding-bottom:clamp(48px,6vw,72px)}
 .net-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:center}
@@ -173,6 +170,6 @@ footer{padding:24px var(--pad) 36px;color:var(--soft);border-top:1px solid #2036
   .track i{transform:scaleY(0)}
 }
 @media (max-width:600px){
-  .pair,.labs,.small,.also{grid-template-columns:minmax(0,1fr)}
+  .pair,.labs,.also{grid-template-columns:minmax(0,1fr)}
   .skills dl div,.experience ol li{grid-template-columns:1fr;gap:4px}
 }
