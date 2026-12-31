@@ -59,9 +59,10 @@ document.querySelectorAll("[data-video]").forEach(a => a.addEventListener("click
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   if (film.getAttribute("src") !== a.dataset.video) {
-    film.poster = a.getAttribute("href") + "poster.jpg";
+    film.poster = a.dataset.poster || a.getAttribute("href") + "poster.jpg";
     film.src = a.dataset.video;
     player.classList.toggle("flat", "flat" in a.dataset);
+    player.classList.toggle("tall", "tall" in a.dataset);
   }
   player.showModal();
   film.play().catch(() => {});

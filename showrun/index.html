@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShowRun video | Abdelrahman Zaher</title>
-<meta name="description" content="A short video about ShowRun, an Android app that reads Cisco routers over SSH and finds weak settings.">
+<title>ShowRun videos | Abdelrahman Zaher</title>
+<meta name="description" content="Two short videos, in English and Arabic, about ShowRun, an Android app that reads Cisco routers over SSH and finds weak settings.">
 <meta name="theme-color" content="#0E1A1F">
 <meta property="og:type" content="video.other">
 <meta property="og:title" content="ShowRun">
@@ -19,19 +19,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <header><a class="name" href="../">Abdelrahman Zaher</a></header>
-<main class="film flat">
+<main>
+<section class="film flat">
   <video src="showrun.mp4" poster="poster.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="ShowRun video, with English text on the screen and no speech"></video>
   <div>
     <h1>ShowRun</h1>
     <p class="big">Your Cisco routers, read from your phone.</p>
-    <p>The video starts with an old router that modern SSH refuses. Then it shows how the app connects to it safely, draws its ports, finds weak settings, and shows what changed in its config. There is no speech, only text on the screen.</p>
+    <p>The video starts with an old router that modern SSH refuses. Then it shows how the app connects to it safely, draws its ports, finds weak settings, and shows what changed in its config. There is no speech, only text on the screen. There is also <a href="#arabic">a one-minute video in Arabic</a>.</p>
     <p class="tech">Kotlin, Jetpack Compose, Coroutines, Room, Hilt, SSH</p>
     <p class="actions"><a class="btn main" href="https://github.com/abdelrahmanzaher74/showrun">ShowRun on GitHub</a><a class="btn" href="../#projects">More of my projects</a></p>
   </div>
+</section>
+<section class="film tall" id="arabic">
+  <video src="showrun-ar.mp4" poster="poster-ar.jpg" width="1080" height="1350" controls playsinline preload="none" aria-label="ShowRun video, in Egyptian Arabic with Arabic captions"></video>
+  <div>
+    <h2>In Egyptian Arabic</h2>
+    <p class="big" lang="ar" dir="rtl">تخيل لو الراوتر بتاعك وقع دلوقتي وإنت بعيد</p>
+    <p>One minute, with a voice and captions. It opens with a router that goes down while you are away. Then it shows the ports, the backups, what changed, and the security check, and why the app reads a router but never changes it.</p>
+  </div>
+</section>
 </main>
 <footer><p>The routers in the video belong to a practice lab. ShowRun is a personal project, not made or endorsed by Cisco.</p></footer>
 </body>

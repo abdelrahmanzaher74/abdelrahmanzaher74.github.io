@@ -131,6 +131,7 @@ h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:780;letter-spacing:-.03em;line
 .viewer img{max-height:78vh;margin:12px auto 0;border-radius:8px}
 .viewer button{display:block;margin-left:auto;font:600 1rem "Instrument Sans",sans-serif;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--cream);cursor:pointer}
 .player video{display:block;margin:12px auto 0;height:min(78vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:12px;background:var(--ink)}
+.player.tall video{aspect-ratio:4/5}
 .player.flat{width:min(1240px,94vw,calc(78vh * 16 / 9 + 28px));max-width:none}
 .player.flat video{height:auto;width:100%;max-height:78vh;aspect-ratio:16/9}
 
@@ -138,6 +139,9 @@ h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:780;letter-spacing:-.03em;line
 .film video{display:block;height:min(80vh,860px);width:auto;max-width:100%;aspect-ratio:9/16;border-radius:22px;background:var(--panel)}
 .film.flat{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);max-width:1500px}
 .film.flat video{height:auto;width:100%;aspect-ratio:16/9}
+.film.tall video{height:min(76vh,760px);aspect-ratio:4/5}
+.film.tall [lang=ar]{font-family:"Segoe UI",Tahoma,sans-serif;font-weight:600;color:var(--gold);text-align:left}
+.film h2+p{margin-top:16px}
 .film h1{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:22px}
 .film h1 span{color:var(--gold);font-family:"Segoe UI",Tahoma,sans-serif;font-size:.8em}
 .film p+p{margin-top:16px}
@@ -160,6 +164,7 @@ footer{padding:24px var(--pad) 36px;color:var(--soft);border-top:1px solid #2036
   .hero,.najda-top,.net-top,.wide,.film,.film.flat{grid-template-columns:minmax(0,1fr)}
   .film video{height:auto;width:min(100%,400px);margin-inline:auto}
   .film.flat video{width:100%}
+  .film.tall video{height:auto;width:min(100%,440px)}
   .portrait{max-width:min(340px,82%)}
   .certs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey{padding-top:56px}
